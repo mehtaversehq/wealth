@@ -8,13 +8,13 @@ This is a recruitment portfolio for roles in private client services, wealth man
 
 | Chapter on [the desk](http://localhost:4173/) | Where to read more |
 | --- | --- |
-| 1. Investment desk and introduction | [Minimal portfolio](http://localhost:4173/minimal) with internships, education and skills |
+| 1. Investment desk and introduction | [Minimal portfolio](http://localhost:4173/minimal) with internships and education |
 | 2. Bound private wealth proposal | [Multi-asset case study](http://localhost:4173/research/private-wealth) |
 | 3. The Investment Brief | [Apple equity research](http://localhost:4173/research/apple-equity) |
 | 4. Crescent Gulf Bank dashboard | [Performance and forecast evaluation](http://localhost:4173/research/wealth-performance) |
 | 5. Business card | [Contact details](http://localhost:4173/minimal#contact) |
 
-Node builds ordinary HTML pages. On capable desktops, a separately loaded WebGL module projects one image onto a shallow mesh. This gives the desk and skyline different apparent depths. All text, links and charts are HTML. Smaller screens use normal scrolling. The minimal view skips the desk image, renderer and navigation script. Its only script adds optional phone copying.
+Node builds ordinary HTML pages. On capable desktops, a separately loaded WebGL module projects one image onto a shallow mesh. This gives the desk and skyline different apparent depths. All text, links and charts are HTML. Smaller screens use normal scrolling. The minimal view loads without JavaScript or the desk image.
 
 ## Requirements
 
@@ -64,11 +64,9 @@ For a reproducible test installation, `npm ci` installs the exact lockfile versi
 | What I want to change | File to edit | Fields to look for |
 | --- | --- | --- |
 | Name and professional headline on both views | [content/profile.json](content/profile.json) | `name`, `headline` |
-| Homepage introduction and location | [content/profile.json](content/profile.json) | `introduction`, `location`, `destination`, `relocationDate` |
-| About me, roles, move and career goals | [content/profile.json](content/profile.json) | `about`, `targetRoles`, `relocation`, `careerObjective`, `businessCard` |
-| Work experience | [content/experience.json](content/experience.json) | `title`, `company`, `dates`, `location`, `description`. Keep the industry accurate. |
+| Desk introduction and contact location | [content/profile.json](content/profile.json) | `introduction` appears only on the desk. `location` supplies the city and country. `destination` is used in metadata. |
+| Work experience | [content/experience.json](content/experience.json) | `title`, `company`, `dates`, `location`, `responsibilities`. Each quoted entry in `responsibilities` becomes a bullet point. |
 | Education and CFA status | [content/education.json](content/education.json) | `degrees`, `university`, `gpa`, `credential`, `exam` |
-| Skills and their order | [content/skills.json](content/skills.json) | Move an entire object to reorder a skill group. |
 | Proposal | [content/projects/private-wealth.json](content/projects/private-wealth.json) | Description, methodology, metrics, allocation discussion and limitations |
 | Apple equity research | [content/projects/apple-equity.json](content/projects/apple-equity.json) | `masthead`, `title`, `sections`, valuation inputs and historical disclaimer |
 | Management dashboard | [content/projects/wealth-performance.json](content/projects/wealth-performance.json) | `dashboard`, `figures`, tab labels, reporting periods, notes and article |
@@ -114,13 +112,13 @@ Both project summaries will now use that label. The research URL stays the same.
 2. If you are using `npm start`, run `npm run build` in a second terminal before refreshing. Restart the server after changing `server.mjs` or environment variables.
 3. With the watcher, an unsuccessful rebuild keeps the last good preview. Fix the error and save again. If the first build failed, restart `npm run dev`.
 4. Keep double quotes around keys and text. Escape a quote inside text as `\"`. Use commas between entries, never after the last item. JSON does not allow comments. Keep the braces, brackets and field names intact.
-5. A word in braces such as `{relocationDate}` inserts a shared value. Change the source field to update every reference. Plain text is escaped automatically, so use a literal ampersand and avoid HTML or Markdown tags.
+5. A word in braces such as `{city}` inserts a shared value. Change the source field to update every reference. Plain text is escaped automatically, so use a literal ampersand and avoid HTML or Markdown tags.
 
 ## How to update the CV
 
-1. Save the approved PDF as `assets/Yajat-Mehta-CV.pdf`, replacing the previous file. Use the same capitalization. Review its phone, eligibility statements and embedded URLs. The PDF is independent of the JSON.
+1. Save the approved PDF as `assets/Yajat-Mehta.pdf`, replacing the previous file. Use the same capitalization. Review its phone, eligibility statements and embedded URLs. The PDF is independent of the JSON.
 2. To change the downloaded filename, rename the file and put its new name, including `.pdf`, in `cvFile` in `content/contact.json`. Use letters, numbers, underscores or hyphens before the extension. Remove the old copy from version control if it is no longer needed. The build copies only the selected CV.
-3. Refresh, click **Download CV** on each view and open the downloaded file. Check the name and latest text. With the default name, [the PDF](http://localhost:4173/assets/Yajat-Mehta-CV.pdf) should also open directly. If the old file is cached, try a hard refresh.
+3. Refresh, click **Download CV** on each view and open the downloaded file. Check the name and latest text. With the default name, [the PDF](http://localhost:4173/assets/Yajat-Mehta.pdf) should also open directly. If the old file is cached, try a hard refresh.
 4. Save Contact generates a separate vCard from the profile and contact files. Keep the international phone prefix. The last word of the name becomes the family name. Check the imported contact if your name format changes.
 
 ## How to update project information
@@ -155,10 +153,9 @@ The build combines four stylesheets into one request. Preserve the order. After 
 ```text
 wealth/
 ├── content/                 Editable text and figures
-│   ├── profile.json         Name, introduction, roles and relocation
+│   ├── profile.json         Name, headline, desk introduction and location
 │   ├── experience.json      Internships
 │   ├── education.json       Degrees and CFA candidacy
-│   ├── skills.json          Skills in display order
 │   ├── contact.json         Contact information and file names
 │   ├── navigation.json      Navigation, labels and errors
 │   ├── metadata.json        Titles and sharing metadata
@@ -169,8 +166,7 @@ wealth/
 │   ├── templates/           pages.mjs, research.mjs and icons.mjs
 │   ├── styles/              base, layout, chapters and mobile CSS
 │   ├── desk.js              Navigation and transition state
-│   ├── room.js              Optional WebGL renderer
-│   └── phone.js             Clipboard enhancement
+│   └── room.js              Optional WebGL renderer
 ├── test/                    Build, static, browser, profiling and screenshot checks
 ├── build.mjs                Produces the static distribution
 ├── server.mjs               Loopback preview and optional file watcher

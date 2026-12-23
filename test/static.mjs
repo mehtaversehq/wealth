@@ -2,7 +2,7 @@ import { base, widths } from './preview.mjs'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { loadContent } from '../src/content.mjs'
-const { projects } = loadContent()
+const { projects, experience } = loadContent()
 const b = await chromium.launch({ channel: 'chromium' })
 try {
   for (const width of widths) {
@@ -21,6 +21,13 @@ try {
       await page.evaluate(() => document.fonts.ready)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, route)
       assert.equal(await page.locator('h1').count(), 1)
+      if (route === '/minimal') {
+        const lists = page.locator('#experience article ul')
+        assert.equal(await lists.count(), experience.length)
+        for (const [index, job] of experience.entries()) {
+          assert.deepEqual(await lists.nth(index).locator('li').allTextContents(), job.responsibilities)
+        }
+      }
       if (route === '/minimal' && [390, 1440].includes(width))
         await page.screenshot({ path: '.test/min' + width + '.png' })
     }

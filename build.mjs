@@ -75,7 +75,7 @@ try {
   await mkdir(output + '/assets')
   await mkdir(output + '/research')
   for (const name of assets) await copyFile('assets/' + name, output + '/assets/' + name)
-  for (const name of ['phone.js', 'desk.js', 'room.js']) await copyFile('src/' + name, output + '/' + name)
+  for (const name of ['desk.js', 'room.js']) await copyFile('src/' + name, output + '/' + name)
   await writeFile(output + '/site.css', css.join('\n'))
   await writeFile(output + '/assets/ym.svg', logo)
   await writeFile(output + '/assets/' + raw.contact.vcardFile, vcard(raw))

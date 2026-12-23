@@ -13,10 +13,6 @@
 .minimal .intro h1 {
   font-size: clamp(60px, 7vw, 96px);
 }
-.intent {
-  margin-top: 24px;
-  max-width: 740px;
-}
 .minimal .dashboard {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -33,7 +29,7 @@
   margin: 16px 0;
 }
 .career article {
-  margin: 28px 0;
+  margin-top: 28px;
 }
 .career span {
   float: right;
@@ -53,6 +49,14 @@
 .career p {
   margin-top: 6px;
 }
+.career ul {
+  margin: 6px 0 0;
+  padding-left: 1.25em;
+  color: var(--muted);
+}
+.career li + li {
+  margin-top: 6px;
+}
 .career h2:not(:first-child) {
   margin-top: 54px;
 }
@@ -64,15 +68,11 @@
   gap: 24px;
   flex-wrap: wrap;
 }
-.repo,
-.copy {
+.repo {
   color: var(--gold);
   font-size: 15px;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.copy {
-  min-height: 40px;
 }
 header nav a.switch {
   border-left: 1px solid var(--line);
@@ -87,9 +87,11 @@ header nav a.switch {
 .minimal .intro .role {
   font-size: clamp(26px, 3.2vw, 39px);
 }
-.minimal .intent {
-  max-width: 790px;
-  font-size: 18px;
+.minimal .intro .credential {
+  margin-top: 16px;
+}
+.minimal .intro .actions {
+  margin-top: 28px;
 }
 .minimal .project p {
   max-width: 780px;
@@ -198,8 +200,8 @@ figcaption {
   .minimal .intro h1 {
     font-size: clamp(52px, 14vw, 76px);
   }
-  .minimal .intent {
-    font-size: 16px;
+  .minimal .intro .actions {
+    margin-top: 22px;
   }
   .minimal .scene,
   .career {
@@ -243,7 +245,4 @@ header .switch {
 }
 .staged .masthead {
   display: none;
-}
-.contact .goals {
-  max-width: 560px;
 }

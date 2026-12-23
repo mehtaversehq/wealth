@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 import { loadContent } from '../src/content.mjs'
-const { contact: person, chapters, projects } = loadContent()
+const { contact: person, profile, education, chapters, projects } = loadContent()
 
 const b = await chromium.launch({ channel: 'chromium' })
 const errors = []
@@ -40,6 +40,23 @@ async function current(page, n) {
   assert.ok(rect.y < page.viewportSize().height * 0.6)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 }
+async function checkContact(page) {
+  const card = page.locator('#contact')
+  const phone = card.locator('a[href^="tel:"]')
+  assert.ok(await phone.isVisible())
+  assert.equal(await phone.innerText(), person.phone)
+  assert.equal(await phone.getAttribute('href'), 'tel:' + person.dial)
+  assert.equal(await card.locator('button').count(), 0)
+  assert.deepEqual(await card.locator('p').allTextContents(), [
+    profile.headline,
+    education.credential,
+    profile.location.city + ', ' + profile.location.country,
+  ])
+  assert.equal(await card.locator('address a').first().getAttribute('href'), 'mailto:' + person.email)
+  assert.equal(await card.locator('.actions .primary').getAttribute('href'), 'mailto:' + person.email)
+  assert.equal(await card.locator('[href*="linkedin"]').getAttribute('href'), person.linkedin)
+  await download(page, '#contact a[download][href$="vcf"]', 'BEGIN:VCARD')
+}
 async function download(page, selector, signature) {
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator(selector).first().click()])
   const bytes = await readFile(await file.path())
@@ -47,7 +64,7 @@ async function download(page, selector, signature) {
   console.log(file.suggestedFilename(), bytes.length)
 }
 try {
-  const page = await open({ permissions: ['clipboard-read', 'clipboard-write'] })
+  const page = await open()
   await page.waitForSelector('canvas:visible')
   await check(page)
   await download(page, '.cv', '%PDF')
@@ -87,12 +104,7 @@ try {
       }
     }
   }
-  await page.click('.copy')
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), person.phone)
-  assert.equal(await page.locator('address a').first().getAttribute('href'), 'mailto:' + person.email)
-  assert.equal(await page.locator('[href^="tel:"]').getAttribute('href'), 'tel:' + person.dial)
-  assert.equal(await page.locator('[href*="linkedin"]').getAttribute('href'), person.linkedin)
-  await download(page, 'a[download][href$="vcf"]', 'BEGIN:VCARD')
+  await checkContact(page)
   await page.click('.links a[href="#desk"]')
   await current(page, 0)
   await page.click('.points a[href="#equity"]')
@@ -106,6 +118,7 @@ try {
   await page.click('.arrows button:first-of-type')
   await current(page, 2)
   await page.goto(base + '/minimal')
+  await checkContact(page)
   for (const project of projects)
     assert.equal(await page.locator('#' + project.id + ' a.repo').getAttribute('href'), project.repository)
   await page.click('header a[href="#experience"]')

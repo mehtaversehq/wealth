@@ -298,18 +298,6 @@ footer nav a[aria-current] span {
 .staged .contact .role {
   font-size: clamp(28px, 2.6vw, 48px);
 }
-.staged .contact address {
-  display: grid;
-  grid-template-columns: max-content max-content;
-  gap: 6px 20px;
-}
-.staged .contact address a {
-  justify-content: flex-start;
-  align-self: center;
-}
-.staged .contact .copy {
-  grid-area: 2 / 2;
-}
 .staged .contact .actions {
   margin-top: 22px;
 }
@@ -440,9 +428,6 @@ footer nav a[aria-current] span {
   }
 }
 
-.staged .contact .goals {
-  margin-top: 10px;
-}
 .immersive:not(.interactive) .tabs,
 .immersive:not(.interactive) .arrows,
 .immersive:not(.interactive) .hint {
