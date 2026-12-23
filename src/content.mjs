@@ -164,7 +164,6 @@ export function loadContent() {
     metadata: meta,
     projects,
     chapters,
-    skills: read('skills'),
     experience: read('experience'),
   }
 }

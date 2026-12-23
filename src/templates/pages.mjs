@@ -9,12 +9,11 @@ function cvLink({ contact, navigation }) {
 
 function introduction(content, minimal) {
   const { profile, education, navigation: nav } = content
-  const about = [profile.relocation, profile.targetRoles, profile.about, profile.careerObjective].join(' ')
   return `<div class="intro">
     <div class="eyebrow">${minimal ? nav.minimalLabel : nav.introLabel}</div>
     <h1>${profile.name}</h1><p class="role">${profile.headline}</p>
     <p class="credential">${education.credential} <span>|</span> ${education.graduate}</p>
-    ${minimal ? `<p class="intent">${about}</p>` : `<p class="location">${icon('pin')}${profile.introduction}</p>`}
+    ${minimal ? '' : `<p class="location">${icon('pin')}${profile.introduction}</p>`}
     <div class="actions"><a class="btn primary" href="#${content.projects[0].id}">${nav.exploreWork}</a>${cvLink(content)}</div>
   </div>`
 }
@@ -24,12 +23,11 @@ function businessCard(content, minimal) {
   return `<div class="contact">
     <div class="eyebrow">${nav.contact}</div>
     <h2>${profile.name}</h2><p class="role">${profile.headline}</p>
-    <p>${education.credential}</p><p class="goals">${profile.businessCard}</p>
-    <p>${profile.location.city}, ${profile.location.country} — ${profile.introduction}</p>
+    <p>${education.credential}</p>
+    <p>${profile.location.city}, ${profile.location.country}</p>
     <address>
       <a href="mailto:${contact.email}">${contact.email}</a>
       <a href="tel:${contact.dial}">${contact.phone}</a>
-      <button class="copy" hidden aria-live="polite" data-success="${contact.copied}" data-manual="${contact.manualCopy}">${contact.copyPhone}</button>
     </address>
     <div class="actions">
       <a class="btn primary" href="mailto:${contact.email}">${icon('mail')} ${contact.emailLabel}</a>
@@ -41,20 +39,18 @@ function businessCard(content, minimal) {
     </div></div>`
 }
 
-function career({ navigation: nav, experience, education, skills }) {
+function career({ navigation: nav, experience, education }) {
   const jobs = experience.map(
-    (job) => `<article><span>${job.dates}</span><h3>${job.title}</h3>
-      <b>${job.company} · ${job.location}</b><p>${job.description}</p></article>`,
-  )
-  const skillsList = skills.map(
-    (skill) => `<article><h3>${skill.title}</h3><p>${skill.description}</p></article>`,
+    (job) => `<article><span><strong>${job.dates}</strong></span><h3>${job.title}</h3>
+      <b>${job.company} · ${job.location}</b>
+      <ul>${job.responsibilities.map((item) => `<li>${item}</li>`).join('')}</ul></article>`,
   )
   return `<section class="career" id="experience">
     <h2>${nav.experience}</h2>${jobs.join('')}
     <h2>${nav.education}</h2><article><span>${education.studyPeriod}</span><h3>${education.university}</h3>
     <p>${education.degrees.join('<br>')}<br>${nav.gpa} ${education.gpa}</p>
     <p>${education.credential} · ${education.exam}</p></article>
-    <h2>${nav.skills}</h2>${skillsList.join('')}</section>`
+  </section>`
 }
 
 function sceneNavigation({ navigation: nav, chapters }) {
@@ -149,7 +145,6 @@ export function page(content, { mode, origin, path, project, temporary }) {
     <link rel="preload" as="font" href="/assets/display.woff2" type="font/woff2" crossorigin>
     <link rel="icon" href="/assets/ym.svg"><link rel="stylesheet" href="/site.css">
     ${desk ? '<script type="module" src="/desk.js"></script>' : ''}
-    ${minimal || desk ? '<script defer src="/phone.js"></script>' : ''}
     </head><body class="${desk ? 'immersive' : 'minimal'}">
     ${desk ? "<script>document.body.classList.add('ready')</script>" : ''}
     ${header(content, mode, temporary)}${desk ? deskBackground(content) : ''}

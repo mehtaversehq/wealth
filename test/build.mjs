@@ -84,7 +84,6 @@ for (const [route, html] of pages) {
   }
 }
 for (const [path, mime] of Object.entries({
-  '/phone.js': 'text/javascript',
   '/desk.js': 'text/javascript',
   '/room.js': 'text/javascript',
   '/site.css': 'text/css',

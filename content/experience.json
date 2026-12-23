@@ -1,16 +1,23 @@
 [
   {
     "title": "Sales & Business Development Intern",
-    "company": "B M Khanna & Bros Pvt. Ltd. · Textile and apparel distribution",
-    "dates": "Aug – Nov 2026",
+    "company": "B M Khanna & Bros Pvt. Ltd. · Textile & Apparel Distribution",
+    "dates": "August 2026 – November 2026",
     "location": "Delhi, India",
-    "description": "I called 10–30 current and prospective business clients a day to understand their purchasing needs. I compared supplier quotes and coordinated orders with clients and suppliers."
+    "responsibilities": [
+      "Analyzed supplier quotations, market pricing, and commercial terms using Excel to support purchasing strategies and business decisions.",
+      "Conducted 10–30 daily outbound calls to existing and prospective B2B clients, assessing requirements, gathering market intelligence, and identifying business opportunities.",
+      "Coordinated purchasing requirements, inventory availability, and order fulfillment with clients and suppliers, supporting client relationship management."
+    ]
   },
   {
     "title": "Data Analyst Intern",
-    "company": "Shree Mehta Papers Pvt. Ltd. · Wholesale paper distribution",
-    "dates": "May – Aug 2023",
+    "company": "Shree Mehta Papers Pvt. Ltd. · Wholesale Paper Distribution",
+    "dates": "May 2023 – August 2023",
     "location": "Delhi, India",
-    "description": "I used Excel and Tableau to study seasonal demand, forecast inventory needs and report pricing trends to the purchasing team."
+    "responsibilities": [
+      "Analyzed sales, inventory, pricing, and supplier data using Excel and Tableau to identify seasonal demand patterns and market trends.",
+      "Developed demand forecasts, price-trend analyses, and dashboards to support inventory planning, purchasing decisions, and management reporting."
+    ]
   }
 ]
