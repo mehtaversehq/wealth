@@ -20,15 +20,21 @@ void main(){
   gl_FragColor=texture2D(desk,projected.xy/projected.z);
 }`
 // Horizontal/vertical aim, camera travel, focal length, framing offset.
-const poses = [
-  [0.5, 0.5, 0, 1.016, 0, 0],
-  [0.548, 0.814, 0.14, 1.98, 0.222, 0.126],
-  [0.835, 0.837, 0.12, 1.96, 0.25, 0.168],
-  [0.841, 0.538, 0.14, 1.96, 0.23, 0],
-  [0.58, 0.612, 0.2, 3.08, 0.22, 0],
-]
+const cameras = {
+  desk: [0.5, 0.5, 0, 1.016, 0, 0],
+  wealth: [0.548, 0.814, 0.14, 1.98, 0.222, 0.126],
+  equity: [0.835, 0.837, 0.12, 1.96, 0.25, 0.168],
+  bank: [0.841, 0.538, 0.14, 1.96, 0.23, 0],
+  contact: [0.58, 0.612, 0.2, 3.08, 0.22, 0],
+}
+// Bound resolution even on high-DPI displays. Motion is measured in windows,
+// so a single late frame or switching tabs won't lower the quality.
+const MAX_PIXELS = 2500000
+const PIXEL_RATIOS = [0.7, 1, 1.35]
+const SLOW_FRAME_MS = 23
+const SAMPLE_FRAMES = 15
 const levels = ['low', 'standard', 'high']
-export function meter(tier) {
+export function qualityMeter(tier) {
   // Only sample successive frames during motion. Two slow windows trigger a
   // downgrade. Upgrades require a much longer stable run and are capped.
   let count = 0,
@@ -38,8 +44,8 @@ export function meter(tier) {
     ceiling = 2
   return (dt) => {
     if (dt <= 0) return tier
-    if (dt > 23) slow++
-    if (++count < 15) return tier
+    if (dt > SLOW_FRAME_MS) slow++
+    if (++count < SAMPLE_FRAMES) return tier
     bad = slow >= 5 ? bad + 1 : 0
     clean = slow <= 1 ? clean + 1 : 0
     if (bad >= 2) {
@@ -53,9 +59,8 @@ export function meter(tier) {
     return tier
   }
 }
-export async function room(canvas) {
-  const image = document.querySelector('.room img')
-  await image.decode()
+export function room(canvas, image, scenes) {
+  const poses = scenes.map((scene) => cameras[scene.id])
   const gl = canvas.getContext('webgl', {
     alpha: false,
     antialias: false,
@@ -69,6 +74,7 @@ export async function room(canvas) {
     index = gl.createBuffer(),
     texture = gl.createTexture()
   function destroy() {
+    window.removeEventListener('resize', resized)
     gl.bindTexture(gl.TEXTURE_2D, null)
     gl.useProgram(null)
     gl.deleteBuffer(buffer)
@@ -103,12 +109,16 @@ export async function room(canvas) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-  const sample = meter(navigator.hardwareConcurrency <= 2 ? 0 : 1)
+  const sample = qualityMeter(navigator.hardwareConcurrency <= 2 ? 0 : 1)
   let quality = -1,
     indices = 0
   function setup(tier) {
+    // Standard and high share geometry and texture. Only the resolution
+    // changes between them, so avoid re-uploading the desk mid-animation.
+    const resolutionOnly = tier > 0 && quality > 0
     quality = tier
     document.body.dataset.quality = levels[tier]
+    if (resolutionOnly) return
     const rows =
       tier === 0
         ? [
@@ -144,17 +154,17 @@ export async function room(canvas) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
     canvas.dataset.triangles = indices / 3
   }
-  function draw(weights, x, y, dt) {
-    const tier = sample(dt)
-    if (tier < 0 || gl.isContextLost()) return false
-    if (tier !== quality) setup(tier)
+  // Resize only on a viewport or quality change, never per pointer frame.
+  let needsResize = true
+  function resized() {
+    needsResize = true
+  }
+  window.addEventListener('resize', resized)
+  function resize(tier) {
+    needsResize = false
     const w = canvas.clientWidth,
       h = canvas.clientHeight
-    const ratio = Math.min(
-      devicePixelRatio,
-      tier === 2 ? 1.35 : tier === 1 ? 1 : 0.7,
-      Math.sqrt(2500000 / (w * h)),
-    )
+    const ratio = Math.min(devicePixelRatio, PIXEL_RATIOS[tier], Math.sqrt(MAX_PIXELS / (w * h)))
     const width = Math.round(w * ratio),
       height = Math.round(h * ratio)
     if (width !== canvas.width || height !== canvas.height) {
@@ -162,24 +172,35 @@ export async function room(canvas) {
       canvas.height = height
       gl.viewport(0, 0, width, height)
     }
-    let u = 0,
-      v = 0,
-      z = 0,
-      f = 0,
-      j = 0,
-      k = 0
-    for (let i = 0; i < 5; i++) {
-      const p = poses[i],
-        a = weights[i]
-      u += p[0] * a
-      v += p[1] * a
-      z += p[2] * a
-      f += p[3] * a
-      j += p[4] * a
-      k += p[5] * a
+  }
+  // Each pose contributes the same weight as its HTML chapter. No new
+  // vectors, buffers or scene objects are allocated on normal frames.
+  function draw(weights, x, y, dt) {
+    const tier = sample(dt)
+    if (tier < 0 || gl.isContextLost()) return false
+    if (tier !== quality) {
+      setup(tier)
+      needsResize = true
     }
-    gl.uniform4f(camera, u + x * tier * 0.004, v + y * tier * 0.005, z, f)
-    gl.uniform2f(offset, j, k)
+    if (needsResize) resize(tier)
+    let aimX = 0,
+      aimY = 0,
+      travel = 0,
+      lens = 0,
+      shiftX = 0,
+      shiftY = 0
+    for (let i = 0; i < poses.length; i++) {
+      const pose = poses[i],
+        weight = weights[i]
+      aimX += pose[0] * weight
+      aimY += pose[1] * weight
+      travel += pose[2] * weight
+      lens += pose[3] * weight
+      shiftX += pose[4] * weight
+      shiftY += pose[5] * weight
+    }
+    gl.uniform4f(camera, aimX + x * tier * 0.004, aimY + y * tier * 0.005, travel, lens)
+    gl.uniform2f(offset, shiftX, shiftY)
     gl.drawElements(gl.TRIANGLES, indices, gl.UNSIGNED_SHORT, 0)
     return true
   }

@@ -1,10 +1,11 @@
+import { base } from './preview.mjs'
 import { chromium } from 'playwright'
 const b = await chromium.launch({ channel: 'chromium' })
 for (let arg of process.argv.slice(2)) {
   const [w, h, hash = 'desk'] = arg.split(',')
   const page = await b.newPage({ viewport: { width: +w, height: +h } })
   page.on('pageerror', console.log)
-  await page.goto('http://127.0.0.1:4173/' + (hash === 'minimal' ? 'minimal' : '#' + hash))
+  await page.goto(base + '/' + (hash === 'minimal' ? 'minimal' : '#' + hash))
   await page.waitForTimeout(480)
   console.log(
     arg,

@@ -1,6 +1,29 @@
-.backup/
+# Rebuilt locally
 node_modules/
 dist/
 .test/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tmp
+*.swp
+*.tsbuildinfo
 .DS_Store
+Thumbs.db
+
+# Private data, local tools and deployment state
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+.backup/
 .vercel/
+.openai/
+.vscode/
+.idea/
+.codex/
+.private/
+.build-*/

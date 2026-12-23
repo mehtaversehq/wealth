@@ -1,0 +1,63 @@
+{
+  "chapter": "Wealth Advisory",
+  "title": "Multi-Asset Portfolio Construction & Wealth Advisory",
+  "disclosure": "Independent study · All figures hypothetical",
+  "description": "How could a Dubai family fund $300,000 in annual spending while protecting the purchasing power of a $10 million portfolio?",
+  "methodology": "I modeled an entrepreneurial family’s strategic asset allocation, researched funds and assessed suitability across five economic stress scenarios. I reduced US concentration, but annual income still fell {gap} short of spending and fees.",
+  "metrics": [
+    {
+      "label": "Modeled cut in US equity exposure",
+      "value": "{roundedReduction}"
+    },
+    {
+      "label": "Liquidity reserve",
+      "value": "$1 million"
+    },
+    {
+      "label": "Spending coverage",
+      "value": "{coverage}"
+    }
+  ],
+  "action": "View Full Case Study",
+  "repository": "https://github.com/mehtaversehq/Multi-Asset-Wealth-Advisory",
+  "summary": "The hypothetical reserve met the family’s near-term spending needs, but the base case fell 66.5 basis points short of preserving purchasing power.",
+  "sections": [
+    {
+      "heading": "The family’s balance sheet",
+      "text": "The fictional family owns a logistics business. A trade slowdown or a rise in fuel costs could affect its income at the same time as its investments. I treated those exposures as part of the allocation decision."
+    },
+    {
+      "heading": "Fund selection and concentration",
+      "text": "I compared global and Indian equity funds, government and corporate bonds, gold and short-term US Treasury bills. Diversification cut modeled US equity exposure by {usReduction}, or 22.22%. Indian equities introduced a different sensitivity to oil prices."
+    },
+    {
+      "heading": "Liquidity and capital preservation",
+      "text": "The reserve covered {coverage} of household spending before fees. Annual income of {income} fell short of spending plus fees by {gap}. At a modeled net return of 4.835%, the family finished the base year with $10,183,500. Inflation still eroded purchasing power."
+    }
+  ],
+  "limitations": "The five stress tests explore selected shocks. They assign no probabilities and cannot establish how long the reserve would last through repeated market declines.",
+  "figures": {
+    "income": 214050,
+    "spending": 390000,
+    "coverage": "3.33 years",
+    "usReduction": 628300
+  },
+  "chart": {
+    "heading": "Annual cash needs and income",
+    "format": "usd",
+    "series": [
+      {
+        "label": "Spending and fees",
+        "figure": "spending"
+      },
+      {
+        "label": "Modeled investment income",
+        "figure": "income"
+      },
+      {
+        "label": "Annual funding gap",
+        "figure": "gap"
+      }
+    ]
+  }
+}

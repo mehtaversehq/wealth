@@ -1,0 +1,16 @@
+{
+  "name": "Yajat Mehta",
+  "headline": "Wealth Management & Investments",
+  "location": {
+    "city": "Delhi",
+    "country": "India"
+  },
+  "destination": "Dubai",
+  "relocationDate": "February 2027",
+  "introduction": "Relocating to {destination} in {relocationDate}.",
+  "relocation": "I’m moving from {city} to {destination} for an internship in {relocationDate}.",
+  "targetRoles": "I’m seeking roles in wealth management, private client services, investment research and business development.",
+  "about": "I bring experience in B2B sales and data analysis.",
+  "careerObjective": "My long-term goal is to manage relationships with high-net-worth and ultra-high-net-worth families.",
+  "businessCard": "I’m looking for associate or analyst roles in wealth management, client relationships and investment research."
+}

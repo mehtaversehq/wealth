@@ -1,0 +1,66 @@
+{
+  "chapter": "Equity Research",
+  "title": "Apple Equity Research & Portfolio Risk Analysis",
+  "disclosure": "Independent equity research · Historical model",
+  "description": "Could growth in Apple’s services business offset weaker device demand and pressure on chip supplies?",
+  "methodology": "I tested that thesis with a five-year discounted cash flow (DCF) model and relative valuation using forward P/E. A reverse DCF showed what the price required. I assessed portfolio suitability with a 1% loss budget.",
+  "metrics": [
+    {
+      "label": "Modeled value per share",
+      "value": "{bearRounded}–{bullRounded}"
+    },
+    {
+      "label": "Implied perpetual growth",
+      "value": "{growth}"
+    }
+  ],
+  "disclaimer": "Historical scenarios only. These figures are not live price targets.",
+  "action": "Read Full Research",
+  "repository": "https://github.com/mehtaversehq/Apple-Equity-Research-Portfolio-RiskAnalysis",
+  "summary": "The base DCF estimated {base} per share. Even the bull case fell below the price used in the December 2026 model.",
+  "sections": [
+    {
+      "heading": "The investment thesis",
+      "text": "I modeled services rising from 25.75% of revenue in FY2026 to 29.61% in FY2031. That mix could support margins even as softer device demand, semiconductor constraints and geopolitical risk weighed on hardware sales."
+    },
+    {
+      "heading": "What the price implied",
+      "text": "I discounted five years of projected cash flows at a base cost of capital of 9.72%. The base model used 2.5% terminal growth. Holding the discount rate constant, the reverse DCF required {growth} perpetual growth to explain the reference price. I also checked the result against forward earnings multiples."
+    },
+    {
+      "heading": "Position sizing",
+      "text": "In a hypothetical $10 million portfolio, I limited the modeled loss attributable to Apple to 1% of total wealth. After accounting for existing exposure, the bear case left room for about $43,650 in additional Apple shares."
+    }
+  ],
+  "limitations": "A different discount rate, terminal margin or growth assumption changes the valuation substantially. The sizing exercise applies only to this hypothetical portfolio and its loss budget.",
+  "masthead": "The Investment Brief",
+  "figures": {
+    "bear": 101.09,
+    "base": 156.57,
+    "bull": 232.34,
+    "relative": 184.28,
+    "growth": "7.38%"
+  },
+  "chart": {
+    "heading": "Historical values per share · 15 December 2026",
+    "format": "usd",
+    "series": [
+      {
+        "label": "Bear DCF",
+        "figure": "bear"
+      },
+      {
+        "label": "Base DCF",
+        "figure": "base"
+      },
+      {
+        "label": "Bull DCF",
+        "figure": "bull"
+      },
+      {
+        "label": "Forward P/E comparison",
+        "figure": "relative"
+      }
+    ]
+  }
+}

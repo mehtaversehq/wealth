@@ -1,0 +1,116 @@
+{
+  "chapter": "UAE Banking",
+  "title": "UAE Wealth Management — Financial Performance & Forecasting",
+  "disclosure": "Crescent Gulf Bank · Fictional bank · All data synthetic",
+  "description": "How much growth came from attracting new assets, and how much came from rising markets?",
+  "action": "View Full Analysis",
+  "repository": "https://github.com/mehtaversehq/FP-A-Forecasting---Wealth-Management",
+  "summary": "Closing assets rose {growth}, but markets drove most of the increase. Higher costs absorbed almost all of the revenue above budget.",
+  "sections": [
+    {
+      "heading": "Reconciling assets",
+      "text": "I used Excel and Power Query to reconcile monthly assets by product and client segment. Opening assets of AED 500 million plus net inflows and market appreciation reconciled to AED {aum} million. This separated relationship-driven growth from the effect of markets."
+    },
+    {
+      "heading": "Revenue and operating costs",
+      "text": "I compared the management income statement with the budget. Looking at revenue alone would have missed the expense overrun. The bank retained about 22 fils of operating profit for each dirham of revenue."
+    },
+    {
+      "heading": "Testing a forecast",
+      "text": "I built quarterly bear, base and bull scenarios from net inflows, market returns, fee yields and expense growth. I froze the assumptions before comparing them with held-out synthetic outcomes. The base case projected closing AUM of AED 620.97 million against AED 618.82 million in the simulation."
+    }
+  ],
+  "limitations": "The test covers one simulated year. Small errors in revenue and costs combined into a much larger error in profit. The results cannot establish forecast reliability for a real bank.",
+  "figures": {
+    "aum": "571.21",
+    "growth": "14.24%",
+    "appreciation": 48.47,
+    "inflows": 22.74,
+    "costRatio": 77.56,
+    "margin": 22.44,
+    "baseProfit": 1225427,
+    "simulatedProfit": 899478
+  },
+  "dashboardHeading": "Performance and forecasts",
+  "dashboardLabel": "Financial measures",
+  "dashboard": [
+    {
+      "label": "AUM & Growth",
+      "period": "FY2025",
+      "metrics": [
+        {
+          "label": "Closing AUM",
+          "value": "AED {aum}M"
+        },
+        {
+          "label": "Annual growth",
+          "value": "{growth}"
+        }
+      ],
+      "format": "aedMillions",
+      "series": [
+        {
+          "label": "Market appreciation",
+          "figure": "appreciation"
+        },
+        {
+          "label": "Net new money",
+          "figure": "inflows"
+        }
+      ],
+      "note": "Market appreciation accounted for about {marketShare} of the increase in assets under management (AUM)."
+    },
+    {
+      "label": "Profitability",
+      "period": "FY2025",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "AED 4.12M"
+        },
+        {
+          "label": "Operating profit",
+          "value": "≈ AED 924,925"
+        }
+      ],
+      "format": "percentage",
+      "series": [
+        {
+          "label": "Cost to income",
+          "figure": "costRatio"
+        },
+        {
+          "label": "Operating margin",
+          "figure": "margin"
+        }
+      ],
+      "note": "Expenses exceeded budget by AED 119,000, absorbing nearly all of the AED 121,000 in additional revenue."
+    },
+    {
+      "label": "Forecasting",
+      "period": "FY2026",
+      "metrics": [
+        {
+          "label": "Closing AUM error",
+          "value": "0.35%"
+        },
+        {
+          "label": "Annual expense error",
+          "value": "0.83%"
+        }
+      ],
+      "format": "aed",
+      "series": [
+        {
+          "label": "Base forecast profit",
+          "figure": "baseProfit"
+        },
+        {
+          "label": "Simulated profit",
+          "figure": "simulatedProfit"
+        }
+      ],
+      "note": "I tested quarterly forecasts against withheld synthetic results. The model overstated profit by {profitError}. A simple historical benchmark predicted both revenue and profit more accurately."
+    }
+  ]
+}

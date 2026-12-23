@@ -1,0 +1,14 @@
+{
+  "email": "official.yajatmehta@gmail.com",
+  "phone": "+91 97170 25792",
+  "linkedin": "https://www.linkedin.com/in/yajat-mehta/",
+  "cvFile": "Yajat-Mehta-CV.pdf",
+  "vcardFile": "Yajat-Mehta.vcf",
+  "emailLabel": "Email Me",
+  "linkedinLabel": "Connect on LinkedIn",
+  "copyPhone": "Copy Phone Number",
+  "copied": "Phone number copied",
+  "manualCopy": "Number selected — copy manually",
+  "save": "Save Contact",
+  "contactLink": "Contact {firstName}"
+}
