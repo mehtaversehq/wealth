@@ -1,0 +1,12 @@
+{
+  "university": "Arizona State University",
+  "studyPeriod": "Aug 2022 – May 2026",
+  "degrees": [
+    "B.S. in Business Data Analytics",
+    "B.S. in Artificial Intelligence in Business"
+  ],
+  "gpa": "3.56",
+  "credential": "CFA Program Level I Candidate",
+  "exam": "May 2027",
+  "graduate": "{university} Graduate"
+}

@@ -1,0 +1,248 @@
+/* Smaller viewports and natural scrolling for touch devices. */
+@media (max-width: 900px) {
+  :root {
+    --footer: 70px;
+  }
+  .minimal .dashboard {
+    display: block;
+  }
+  .minimal .dashboard section {
+    margin-bottom: 32px;
+  }
+  .hint {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  :root {
+    --footer: 62px;
+    --edge: 4vw;
+  }
+  header .btn {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 0 9px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .btn {
+    padding: 0 14px;
+    font-size: 14px;
+    min-height: 46px;
+    gap: 6px;
+  }
+  .credential span {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
+  .career span {
+    float: none;
+  }
+  .location {
+    align-items: flex-start;
+  }
+  .location svg {
+    margin-top: 2px;
+    width: 16px;
+  }
+  footer b {
+    display: none;
+  }
+  dl {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  dl div {
+    flex-basis: 42%;
+  }
+  .tabs {
+    font-size: 13px;
+    gap: 12px;
+  }
+}
+
+/* Native mobile scrolling */
+.ready:not(.staged) .room,
+.ready:not(.staged) .shade {
+  display: none;
+}
+.ready:not(.staged) .scene {
+  padding: 40px 6vw;
+  min-height: calc(100svh - var(--header) - var(--footer));
+  border-bottom: 1px solid var(--line);
+}
+.ready:not(.staged) .scene > div:not(.intro) {
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+}
+.ready:not(.staged) #desk {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: min(42vh, 70vw);
+  padding-top: 34px;
+}
+.ready:not(.staged) #desk:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: min(52vh, 88vw);
+  z-index: -1;
+  background:
+    linear-gradient(0deg, transparent 65%, var(--ink)),
+    url('/assets/desk-small.webp') right 60% / cover no-repeat;
+}
+.ready:not(.staged) .intro {
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+}
+.ready:not(.staged) .intro h1 {
+  font-size: clamp(54px, 15.2vw, 88px);
+  margin: 10px 0;
+}
+.ready:not(.staged) .intro .role {
+  font-size: clamp(22px, 6.3vw, 38px);
+}
+.ready:not(.staged) .credential {
+  margin-top: 18px;
+  font-size: 16px;
+}
+.ready:not(.staged) .location {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.ready:not(.staged) .intro .actions {
+  margin-top: 22px;
+}
+.ready:not(.staged) .project h2 {
+  font-size: clamp(36px, 6vw, 52px);
+}
+.ready:not(.staged) .project .label {
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+.ready:not(.staged) .case-links {
+  gap: 12px 20px;
+}
+.ready:not(.staged) .contact .role {
+  font-size: 28px;
+}
+@media (max-width: 900px) {
+  footer nav {
+    position: relative;
+    left: 0;
+    transform: none;
+    width: 70%;
+  }
+  footer nav a {
+    width: auto;
+  }
+  footer .arrows {
+    margin-left: auto;
+  }
+  footer .count {
+    display: none;
+  }
+  .btn {
+    min-height: 46px;
+  }
+}
+@media (max-width: 700px) {
+  footer nav {
+    width: calc(100% - 130px);
+  }
+  footer nav a span {
+    font-size: 14px;
+    border: 0;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  footer nav a[aria-current] span {
+    box-shadow: none;
+    background: var(--gold);
+    color: var(--ink);
+  }
+  footer nav a:not(:last-child):after,
+  footer nav a b {
+    display: none;
+  }
+  .arrows button {
+    min-width: 0;
+    width: 54px;
+    font-size: 14px;
+    padding: 0;
+  }
+  .intro .actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .intro .btn {
+    padding: 0 12px;
+  }
+  .intro .eyebrow {
+    font-size: 12px;
+  }
+  .role {
+    font-size: 6.3vw;
+  }
+  .ready:not(.staged) .location {
+    font-size: 14px;
+  }
+  .intro .credential {
+    font-size: 15px;
+  }
+  .contact .actions {
+    margin-top: 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tabs {
+    gap: 14px;
+    font-size: 14px;
+    justify-content: space-between;
+  }
+  .tabs button {
+    min-height: 44px;
+  }
+  .links {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .intro .btn {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  .intro .cv svg {
+    display: none;
+  }
+  .arrows {
+    gap: 4px;
+  }
+  footer nav {
+    width: calc(100% - 114px);
+  }
+  .tabs {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .ready:not(.staged) #desk {
+    padding-bottom: 36px;
+  }
+  .ready:not(.staged) #desk:after {
+    display: none;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 900px) {
+  :root {
+    --header: 68px;
+  }
+}

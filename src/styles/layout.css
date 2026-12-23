@@ -1,0 +1,249 @@
+/* Page layouts, header, research articles and the minimal portfolio. */
+.minimal main,
+.immersive:not(.ready) main {
+  margin: var(--header) auto var(--footer);
+  width: min(90%, 960px);
+}
+.minimal .scene,
+.career,
+.immersive:not(.ready) .scene {
+  padding: 55px 0;
+  border-bottom: 1px solid var(--line);
+}
+.minimal .intro h1 {
+  font-size: clamp(60px, 7vw, 96px);
+}
+.intent {
+  margin-top: 24px;
+  max-width: 740px;
+}
+.minimal .dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.minimal dd {
+  font-size: 26px;
+}
+.minimal .dashboard dl {
+  display: block;
+  padding: 0;
+}
+.minimal .dashboard dl > div {
+  margin: 16px 0;
+}
+.career article {
+  margin: 28px 0;
+}
+.career span {
+  float: right;
+  color: var(--gold);
+}
+.career h3 {
+  font: 24px var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+}
+.career b {
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 400;
+}
+.career p {
+  margin-top: 6px;
+}
+.career h2:not(:first-child) {
+  margin-top: 54px;
+}
+
+/* Research and minimal view */
+.case-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.repo,
+.copy {
+  color: var(--gold);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.copy {
+  min-height: 40px;
+}
+header nav a.switch {
+  border-left: 1px solid var(--line);
+  padding-left: 2.4vw;
+}
+.minimal {
+  line-height: 1.65;
+}
+.minimal main {
+  width: min(88%, 1000px);
+}
+.minimal .intro .role {
+  font-size: clamp(26px, 3.2vw, 39px);
+}
+.minimal .intent {
+  max-width: 790px;
+  font-size: 18px;
+}
+.minimal .project p {
+  max-width: 780px;
+}
+.minimal .career,
+.minimal .scene {
+  scroll-margin-top: var(--header);
+}
+.minimal article h3 {
+  font-size: 28px;
+}
+.minimal .dashboard h3 {
+  font:
+    600 14px DM,
+    sans-serif;
+  line-height: 1.5;
+}
+.minimal .study {
+  padding: 42px 0;
+}
+.study h1 {
+  font-size: clamp(44px, 6.4vw, 88px);
+  margin: 18px 0 28px;
+}
+.study h2 {
+  margin-top: 42px;
+  font-size: 36px;
+}
+.study .eyebrow {
+  margin-top: 44px;
+}
+.study .lead {
+  margin-bottom: 32px;
+}
+figure {
+  margin: 30px 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+  max-width: 680px;
+}
+figcaption {
+  color: var(--gold);
+  font-size: 18px;
+}
+.finding,
+.limitation {
+  margin: 22px 0;
+}
+.bar strong {
+  font-weight: 550;
+}
+@media (max-width: 1020px) {
+  .logo span {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    font-size: 16px;
+    --header: 96px;
+  }
+  header {
+    align-items: flex-start;
+    padding-top: 8px;
+  }
+  header nav {
+    gap: 0;
+    height: 40px;
+    position: absolute;
+    bottom: 2px;
+    left: 5%;
+    right: 5%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  header nav a.switch {
+    padding-left: 0;
+    border: 0;
+  }
+  header .cv {
+    position: absolute;
+    bottom: 48px;
+    right: 0;
+    min-height: 38px;
+    font-size: 14px;
+  }
+  header .cv svg {
+    display: inline-block;
+  }
+  header .switch svg {
+    display: none;
+  }
+  .logo span {
+    display: inline-block;
+    font-size: 12px;
+    padding-left: 10px;
+  }
+  .logo {
+    gap: 10px;
+    height: 40px;
+  }
+  .logo svg {
+    height: 34px;
+    width: 40px;
+  }
+  .minimal .intro h1 {
+    font-size: clamp(52px, 14vw, 76px);
+  }
+  .minimal .intent {
+    font-size: 16px;
+  }
+  .minimal .scene,
+  .career {
+    padding: 36px 0;
+  }
+  .minimal .intro .role {
+    font:
+      500 18px/1.5 DM,
+      sans-serif;
+    letter-spacing: 0;
+  }
+  .case-links {
+    gap: 16px;
+  }
+  .links {
+    gap: 14px;
+  }
+}
+@media (max-width: 380px) {
+  header nav {
+    font-size: 13px;
+  }
+  .logo span {
+    display: none;
+  }
+}
+
+.intro .btn,
+.contact .btn {
+  padding-inline: 23px;
+}
+header .switch {
+  min-height: 26px;
+}
+
+.masthead {
+  font: 32px/1.1 var(--serif);
+  border-block: 3px double var(--line);
+  padding: 9px 0;
+  margin-bottom: 16px;
+}
+.staged .masthead {
+  display: none;
+}
+.contact .goals {
+  max-width: 560px;
+}

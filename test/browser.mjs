@@ -1,9 +1,10 @@
+import { base, widths } from './preview.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { readFile, mkdir } from 'node:fs/promises'
-import { person, chapters } from '../src/content.mjs'
-const base = 'http://127.0.0.1:4173'
-await mkdir('.test', { recursive: true })
+import { readFile } from 'node:fs/promises'
+import { loadContent } from '../src/content.mjs'
+const { contact: person, chapters, projects } = loadContent()
+
 const b = await chromium.launch({ channel: 'chromium' })
 const errors = []
 const check = async (page) => {
@@ -22,6 +23,10 @@ async function open(opts = {}, init) {
     if (msg.type() === 'error') errors.push(msg.text())
   })
   if (init) await init(page)
+  page.on('requestfailed', (request) => errors.push(request.url()))
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(response.url())
+  })
   await page.goto(base)
   return page
 }
@@ -46,6 +51,18 @@ try {
   await page.waitForSelector('canvas:visible')
   await check(page)
   await download(page, '.cv', '%PDF')
+  const camera = () =>
+    page.evaluate(() => {
+      const gl = document.querySelector('canvas').getContext('webgl')
+      const program = gl.getParameter(gl.CURRENT_PROGRAM)
+      return [...gl.getUniform(program, gl.getUniformLocation(program, 'camera'))]
+    })
+  await page.waitForSelector('canvas[data-triangles]')
+  const startCamera = await camera()
+  await page.mouse.move(90, 115)
+  await page.waitForTimeout(240)
+  assert.notDeepEqual(await camera(), startCamera)
+  assert.equal(await page.locator('body').getAttribute('data-chapter'), 'desk')
   await page.mouse.move(600, 300)
   await page.waitForTimeout(250)
   for (let i = 0; i < 10; i++) await page.mouse.wheel(0, 65)
@@ -73,7 +90,7 @@ try {
   await page.click('.copy')
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), person.phone)
   assert.equal(await page.locator('address a').first().getAttribute('href'), 'mailto:' + person.email)
-  assert.equal(await page.locator('[href^="tel:"]').getAttribute('href'), 'tel:+919717025792')
+  assert.equal(await page.locator('[href^="tel:"]').getAttribute('href'), 'tel:' + person.dial)
   assert.equal(await page.locator('[href*="linkedin"]').getAttribute('href'), person.linkedin)
   await download(page, 'a[download][href$="vcf"]', 'BEGIN:VCARD')
   await page.click('.links a[href="#desk"]')
@@ -89,6 +106,10 @@ try {
   await page.click('.arrows button:first-of-type')
   await current(page, 2)
   await page.goto(base + '/minimal')
+  for (const project of projects)
+    assert.equal(await page.locator('#' + project.id + ' a.repo').getAttribute('href'), project.repository)
+  await page.click('header a[href="#experience"]')
+  assert.equal(new URL(page.url()).hash, '#experience')
   await check(page)
   for (const path of await page
     .locator('.case-links .primary')
@@ -101,6 +122,25 @@ try {
   console.log('Desktop, contact, research and context loss passed')
   await page.close()
 
+  // Direct navigation, refresh and wrapping with both desktop stops and
+  // native scrolling layouts. Check individual panels as well as the page.
+  for (const width of widths) {
+    const view = await open({
+      viewport: { width, height: width >= 1024 ? 768 : 844 },
+      reducedMotion: 'reduce',
+    })
+    for (let i = 0; i < chapters.length; i++) {
+      await view.locator('footer nav a').nth(i).click()
+      await view.waitForTimeout(80)
+      const section = view.locator('#' + chapters[i].id)
+      assert.ok(
+        await section.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+        width + ' ' + chapters[i].id,
+      )
+      assert.equal(await view.locator('body').getAttribute('data-chapter'), chapters[i].id)
+    }
+    await view.close()
+  }
   const mobile = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
   const cdp = await mobile.context().newCDPSession(mobile)
   const touch = (type, y) =>
@@ -118,17 +158,36 @@ try {
   await mobile.locator('.tabs button').last().tap()
   assert.ok(await mobile.locator('#measure2').isVisible())
   await check(mobile)
-  for (const width of [320, 360, 375, 430, 768, 820]) {
+  for (const width of widths) {
     await mobile.setViewportSize({ width, height: 780 })
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
   await mobile.close()
   console.log('Touch and responsive layouts passed')
   const reduced = await open({ reducedMotion: 'reduce' })
+  for (const project of projects) {
+    await reduced.click('.points a[href="#' + project.id + '"]')
+    assert.equal(await reduced.locator('body').getAttribute('data-chapter'), project.id)
+    await reduced.click('.logo')
+  }
   await reduced.click('header a[href="#contact"]')
   await current(reduced, 4)
   assert.equal(await reduced.locator('canvas').isVisible(), false)
   await reduced.close()
+  // A short window has overflow inside the chapter. It must be possible
+  // to read through the bottom and leave in either direction.
+  const short = await open({ viewport: { width: 915, height: 570 }, reducedMotion: 'reduce' })
+  await short.click('footer a[href="#bank"]')
+  await short.waitForTimeout(100)
+  await short.mouse.move(420, 300)
+  await short.mouse.wheel(0, 1100)
+  await short.waitForTimeout(350)
+  assert.equal(await short.locator('body').getAttribute('data-chapter'), 'bank')
+  await short.mouse.wheel(0, 90)
+  await current(short, 4)
+  await short.mouse.wheel(0, -90)
+  await current(short, 3)
+  await short.close()
   const blocked = await open({}, (p) =>
     p.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null)),
   )

@@ -1,0 +1,37 @@
+{
+  "home": "{name} introduction",
+  "main": "Main",
+  "research": "Research",
+  "experience": "Experience",
+  "education": "Education",
+  "gpa": "GPA",
+  "skills": "Skills",
+  "contact": "Contact",
+  "minimalView": "Minimal View",
+  "deskView": "Desk View",
+  "download": "Download CV",
+  "introLabel": "The Investment Desk",
+  "minimalLabel": "Professional Portfolio",
+  "exploreWork": "Explore My Work",
+  "returnHome": "Return to Introduction",
+  "allResearch": "All research",
+  "github": "View on GitHub",
+  "findings": "Findings and limitations",
+  "limitations": "Limitations.",
+  "objects": "Desk objects",
+  "explore": "Explore",
+  "footer": {
+    "instruction": "Scroll to explore",
+    "label": "Portfolio chapters",
+    "chapter": "Chapter",
+    "introduction": "Introduction",
+    "back": "Back",
+    "previousLabel": "Back to previous chapter",
+    "next": "Next",
+    "nextLabel": "Next chapter"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "This address doesn’t match a portfolio page."
+  }
+}

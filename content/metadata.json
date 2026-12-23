@@ -1,0 +1,10 @@
+{
+  "homeTitle": "{name} | Wealth Management & Investment Research",
+  "minimalTitle": "{homeTitle} — {minimalView}",
+  "researchTitle": "{projectTitle} | {name}",
+  "notFoundTitle": "{notFound} | {name}",
+  "description": "{university} graduate and {credential} pursuing wealth management, private client, investment research and business development opportunities in {destination}.",
+  "socialImage": "preview.jpg",
+  "socialImageAlt": "{name}’s investment research desk overlooking {destination}",
+  "twitterCard": "summary_large_image"
+}

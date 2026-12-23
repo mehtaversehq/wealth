@@ -1,9 +1,12 @@
+import { base } from './preview.mjs'
 import { chromium } from 'playwright'
 const b = await chromium.launch({ channel: 'chromium' })
-const base = 'http://127.0.0.1:4173'
+
 const percentile = (values, p) => values.slice().sort((a, b) => a - b)[Math.floor(values.length * p)]
 try {
   console.log('Chromium', b.version())
+  // Repeat the original two desktop runs. The extra phone-sized run below
+  // measures transfers only, without loading the WebGL module.
   for (const cpu of [1, 4]) {
     const page = await b.newPage({ viewport: { width: 1440, height: 900 } })
     const cdp = await page.context().newCDPSession(page)
@@ -48,6 +51,9 @@ try {
           renderer: gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
           fcp: performance.getEntriesByName('first-contentful-paint')[0].startTime,
           ...m,
+          totalBytes:
+            performance.getEntriesByType('navigation')[0].transferSize +
+            performance.getEntriesByType('resource').reduce((total, r) => total + r.transferSize, 0),
           bytes: Object.fromEntries(
             [
               ...performance.getEntriesByType('navigation'),
@@ -107,6 +113,27 @@ try {
       after,
     })
     await page.close()
+  }
+  for (const route of ['/', '/minimal']) {
+    const phone = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+    await phone.goto(base + route)
+    await phone.evaluate(() => document.fonts.ready)
+    await phone.waitForTimeout(400)
+    console.log(
+      'Mobile',
+      route,
+      await phone.evaluate(() => {
+        const resources = [
+          ...performance.getEntriesByType('navigation'),
+          ...performance.getEntriesByType('resource'),
+        ]
+        return {
+          bytes: resources.reduce((total, r) => total + r.transferSize, 0),
+          requests: resources.map((r) => new URL(r.name).pathname),
+        }
+      }),
+    )
+    await phone.close()
   }
 } finally {
   await b.close()
